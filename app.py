@@ -151,7 +151,7 @@ elif step == "4. Review & Deploy":
                         
                         schema = st.session_state.state["selected_schema"]
                         table = st.session_state.state["selected_tables"][0] # Assuming single table for now
-                        project = st.session_state.state.get('bq_project_id', 'gcp-prj-uip-fpa-qa')
+                        project = st.session_state.state.get('bq_project_id', st.session_state.state.get('project_id', ''))
                         
                         try:
                             bq_cmd = ["bq", "show", "--format=prettyjson", f"{project}:{schema}.{table}"]

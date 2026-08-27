@@ -11,7 +11,7 @@ from google.cloud import pubsub_v1, storage
 logger = logging.getLogger(__name__)
 
 # Environment variables for the GCS configuration file location
-GCS_BUCKET_NAME: str = os.environ.get("GCS_BUCKET_NAME", "financial-planning-prod-b389")
+GCS_BUCKET_NAME: str = os.environ.get("GCS_BUCKET_NAME", "")
 GCS_CONFIG_FILE_NAME: str = os.environ.get("GCS_CONFIG_FILE_NAME", "config.json")
 
 _CONFIG: Dict[str, Any] = None
