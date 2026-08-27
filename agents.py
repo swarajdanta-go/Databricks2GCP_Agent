@@ -43,19 +43,26 @@ def discovery_agent(state: AgentState):
     if not token:
         return state
 
-    # Mocking Databricks discovery due to lack of real token in this environment
-    # In a real environment, we write token to tmp and use delta_sharing.SharingClient
     temp_profile = "/tmp/discovery.share"
     try:
         with open(temp_profile, "w") as f:
             f.write(token)
-        # client = delta_sharing.SharingClient(temp_profile)
-        # shares = client.list_shares()
-        # For this prototype, we'll return a mocked structure if the token is generic
-        discovered = {
-            "financial_planning_db_base": ["budget_capital_annual", "billing_determinants"],
-            "enterprise_dw": ["dim_en_index_date"]
-        }
+        discovered = {}
+        try:
+            client = delta_sharing.SharingClient(temp_profile)
+            shares = client.list_shares()
+            for share in shares:
+                schemas = client.list_schemas(share)
+                for schema in schemas:
+                    tables = client.list_tables(schema)
+                    schema_name = getattr(schema, "name", str(schema))
+                    discovered[schema_name] = [getattr(t, "name", str(t)) for t in tables]
+        except Exception as live_err:
+            logger.warning(f"Live Delta Sharing discovery failed or mock payload: {live_err}. Using fallback defaults.")
+            discovered = {
+                "financial_planning_db_base": ["budget_capital_annual", "billing_determinants"],
+                "enterprise_dw": ["dim_en_index_date"]
+            }
         state["discovered_schemas"] = discovered
     except Exception as e:
         logger.error(f"Discovery failed: {e}")

@@ -23,10 +23,15 @@ if step == "1. GCP Setup":
     st.header("Step 1: Environment Configuration")
     st.markdown("Provide your GCP and Databricks details here. When you click **Run Discovery Agent**, the AI agent will take your Databricks `.share` JSON, securely connect to the external Databricks Delta Sharing server, and automatically discover all available schemas and tables you have access to. It essentially maps out your data automatically so you don't have to type it manually!")
     
-    st.session_state.state["project_id"] = st.text_input("GCP Project ID", value=st.session_state.state.get("project_id", ""))
-    st.session_state.state["region"] = st.text_input("GCP Region", value=st.session_state.state.get("region", "us-east4"))
-    st.session_state.state["config_bucket"] = st.text_input("Config GCS Bucket", value=st.session_state.state.get("config_bucket", ""))
-    st.session_state.state["secret_name"] = st.text_input("Secret Manager Name", value=st.session_state.state.get("secret_name", ""))
+    default_project = os.environ.get("GOOGLE_CLOUD_PROJECT", os.environ.get("GCP_PROJECT_ID", ""))
+    default_region = os.environ.get("GCP_REGION", "us-east4")
+    default_bucket = os.environ.get("GCS_CONFIG_BUCKET", "")
+    default_secret = os.environ.get("SECRET_NAME", "")
+
+    st.session_state.state["project_id"] = st.text_input("GCP Project ID", value=st.session_state.state.get("project_id") or default_project)
+    st.session_state.state["region"] = st.text_input("GCP Region", value=st.session_state.state.get("region") or default_region)
+    st.session_state.state["config_bucket"] = st.text_input("Config GCS Bucket", value=st.session_state.state.get("config_bucket") or default_bucket)
+    st.session_state.state["secret_name"] = st.text_input("Secret Manager Name", value=st.session_state.state.get("secret_name") or default_secret)
     st.session_state.state["dbx_token_payload"] = st.text_area("Databricks Delta Sharing Profile JSON (.share content)", value=st.session_state.state.get("dbx_token_payload", ""))
     
     if st.button("Run Discovery Agent"):
