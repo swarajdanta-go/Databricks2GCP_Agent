@@ -1,0 +1,28 @@
+# OS & IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+venv/
+.venv/
+env/
+.env
+
+# Secrets & Credentials
+*.share
+*.token
+*.key
+*.pem
+*credentials*.json
+*service_account*.json
+.env*
+
+# Build & Archives
+*.zip
+*.tar.gz
+deploy_output.txt

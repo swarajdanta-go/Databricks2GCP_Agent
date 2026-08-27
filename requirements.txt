@@ -1,0 +1,10 @@
+streamlit>=1.30.0
+langgraph
+langchain
+google-cloud-run
+google-cloud-pubsub
+google-cloud-scheduler
+google-cloud-storage
+google-cloud-secret-manager
+pandas
+delta-sharing

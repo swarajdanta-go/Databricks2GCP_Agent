@@ -1,0 +1,10 @@
+functions-framework>=3.0.0
+delta-sharing
+google-cloud-secret-manager
+google-cloud-bigquery
+google-cloud-pubsub
+google-cloud-storage
+pandas
+db-dtypes
+numpy<2.0.0
+requests
