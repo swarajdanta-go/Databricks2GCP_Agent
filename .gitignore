@@ -21,6 +21,7 @@ env/
 *credentials*.json
 *service_account*.json
 .env*
+!.env.example
 
 # Build & Archives
 *.zip
